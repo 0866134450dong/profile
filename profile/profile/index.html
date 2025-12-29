@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio cá nhân - Full-Stack Developer với kinh nghiệm phát triển web và ứng dụng">
+  <meta name="keywords" content="developer, portfolio, full-stack, web development">
+  <meta name="author" content="Your Name">
+  
+  <title>Your Name | Full-Stack Developer</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" id="favicon">
+  
+  <!-- Load Branding from localStorage -->
+  <script>
+    (function() {
+      try {
+        var branding = localStorage.getItem('portfolio_branding');
+        if (branding) {
+          var data = JSON.parse(branding);
+          // Update title
+          if (data.siteTitle) {
+            document.title = data.siteTitle;
+          }
+          // Update favicon
+          if (data.faviconUrl) {
+            var link = document.querySelector('link[rel="icon"]');
+            if (link) link.href = data.faviconUrl;
+          }
+        }
+      } catch(e) {}
+    })();
+  </script>
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- DevIcons for Tech Stack -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+  
+  <!-- ========== 3D Intro Animation Overlay ========== -->
+  <div id="intro-overlay" class="intro-overlay">
+    <!-- Particle Canvas for Intro -->
+    <canvas id="intro-canvas" class="intro-canvas"></canvas>
+    
+    <!-- 3D Shapes Container -->
+    <div class="intro-shapes">
+      <div class="shape-3d shape-cube" data-shape="cube">
+        <div class="cube-face cube-front"></div>
+        <div class="cube-face cube-back"></div>
+        <div class="cube-face cube-right"></div>
+        <div class="cube-face cube-left"></div>
+        <div class="cube-face cube-top"></div>
+        <div class="cube-face cube-bottom"></div>
+      </div>
+      <div class="shape-3d shape-sphere" data-shape="sphere"></div>
+      <div class="shape-3d shape-pyramid" data-shape="pyramid">
+        <div class="pyramid-face pyramid-front"></div>
+        <div class="pyramid-face pyramid-right"></div>
+        <div class="pyramid-face pyramid-back"></div>
+        <div class="pyramid-face pyramid-left"></div>
+        <div class="pyramid-face pyramid-bottom"></div>
+      </div>
+    </div>
+    
+    <!-- 3D Text Container -->
+    <div class="intro-text-container">
+      <div class="intro-text-3d">
+        <h1 class="intro-name" data-text="Your Name">Your Name</h1>
+        <p class="intro-title">Full-Stack Developer</p>
+      </div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="intro-progress-container">
+      <div class="intro-progress-bar">
+        <div class="intro-progress-fill" id="intro-progress"></div>
+      </div>
+      <span class="intro-progress-text" id="intro-progress-text">0%</span>
+    </div>
+    
+    <!-- Audio Toggle -->
+    <button class="intro-audio-toggle" id="intro-audio-toggle" title="Toggle Sound">
+      <i class="bi bi-volume-mute-fill" id="audio-icon"></i>
+    </button>
+    
+    <!-- Skip Button -->
+    <button class="intro-skip-btn" id="intro-skip-btn">
+      Skip <i class="bi bi-arrow-right-short"></i>
+    </button>
+  </div>
+  
+  <!-- ========== Main Content Wrapper ========== -->
+  <div id="main-content" class="main-content hidden-during-intro">
+  
+  <!-- ========== Navigation ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">&lt;Dev /&gt;</a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#hero">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#experience">Experience</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- ========== Hero Section ========== -->
+  <section id="hero" class="hero-section">
+    <!-- Particle Background Canvas -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    
+    <div class="container hero-container">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-6 order-lg-2 text-center mb-5 mb-lg-0">
+          <!-- 3D Avatar Card -->
+          <div class="hero-avatar-wrapper" data-tilt>
+            <div class="hero-avatar-card tilt-card">
+              <div class="hero-avatar-glow"></div>
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" 
+                   alt="Developer Avatar" 
+                   class="hero-avatar-img">
+              <div class="hero-avatar-border"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6 order-lg-1">
+          <div class="hero-content">
+            <!-- Greeting with 3D Typewriter Effect -->
+            <p class="hero-greeting animate-on-scroll fade-in-up">
+              <span class="typewriter-3d" id="typewriter3d">
+                <span class="typewriter-text" id="typewriterText"></span>
+                <span class="typewriter-cursor">|</span>
+              </span>
+            </p>
+            
+            <!-- Name -->
+            <h1 class="hero-name animate-on-scroll fade-in-up stagger-1">
+              <span class="text-gradient">Your Name</span>
+            </h1>
+            
+            <!-- Title with typing effect placeholder -->
+            <h2 class="hero-title animate-on-scroll fade-in-up stagger-2">
+              Full-Stack Developer
+            </h2>
+            
+            <!-- Short description -->
+            <p class="hero-description animate-on-scroll fade-in-up stagger-3">
+              Đam mê xây dựng các ứng dụng web hiện đại, tối ưu và thân thiện với người dùng. 
+              Chuyên về React, Node.js và Cloud Technologies.
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="hero-cta animate-on-scroll fade-in-up stagger-4">
+              <a href="#projects" class="btn btn-neon me-3">
+                <i class="bi bi-folder-fill me-2"></i>View Projects
+              </a>
+              <a href="#contact" class="btn btn-neon-outline">
+                <i class="bi bi-envelope-fill me-2"></i>Contact Me
+              </a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="hero-social animate-on-scroll fade-in-up stagger-5">
+              <a href="https://github.com/username" target="_blank" rel="noopener" class="social-icon me-2" title="GitHub">
+                <i class="bi bi-github"></i>
+              </a>
+              <a href="https://linkedin.com/in/username" target="_blank" rel="noopener" class="social-icon me-2" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="mailto:your@email.com" class="social-icon" title="Email">
+                <i class="bi bi-envelope-fill"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator">
+        <a href="#about" class="scroll-down">
+          <span class="scroll-text">Scroll Down</span>
+          <i class="bi bi-chevron-double-down"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== About Section ========== -->
+  <section id="about" class="bg-dark-secondary">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Me</h2>
+      </div>
+      
+      <div class="row align-items-center">
+        <!-- About Image/Illustration -->
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <div class="about-image-wrapper animate-on-scroll fade-in-left" data-tilt data-tilt-max="8">
+            <div class="about-image-card">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" 
+                   alt="About Me" 
+                   class="about-image">
+              <!-- Decorative elements -->
+              <div class="about-decoration about-decoration-1"></div>
+              <div class="about-decoration about-decoration-2"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- About Content -->
+        <div class="col-lg-7">
+          <div class="about-content">
+            <h3 class="animate-on-scroll fade-in-up">
+              Xin chào! Tôi là <span class="text-gradient">Your Name</span>
+            </h3>
+            
+            <p class="about-text animate-on-scroll fade-in-up stagger-1">
+              Tôi là một Full-Stack Developer với hơn <strong class="text-neon">5 năm</strong> kinh nghiệm 
+              trong việc xây dựng các ứng dụng web hiện đại và có khả năng mở rộng. Đam mê của tôi là 
+              biến những ý tưởng phức tạp thành những sản phẩm đơn giản, đẹp mắt và thân thiện với người dùng.
+            </p>
+            
+            <p class="about-text animate-on-scroll fade-in-up stagger-2">
+              Tôi luôn tìm kiếm những thử thách mới và cơ hội để học hỏi các công nghệ tiên tiến. 
+              Khi không code, bạn có thể thấy tôi đang đọc sách về công nghệ, đóng góp cho các dự án 
+              open-source, hoặc khám phá những địa điểm mới.
+            </p>
+            
+            <!-- Quick Info -->
+            <div class="about-info animate-on-scroll fade-in-up stagger-3">
+              <div class="row">
+                <div class="col-sm-6">
+                  <p><i class="bi bi-geo-alt-fill text-neon me-2"></i> Ho Chi Minh City, Vietnam</p>
+                  <p><i class="bi bi-envelope-fill text-neon me-2"></i> your@email.com</p>
+                </div>
+                <div class="col-sm-6">
+                  <p><i class="bi bi-briefcase-fill text-neon me-2"></i> Available for Freelance</p>
+                  <p><i class="bi bi-translate text-neon me-2"></i> Vietnamese, English</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="tech-stack animate-on-scroll fade-in-up stagger-4">
+              <h4 class="tech-stack-title">Tech Stack</h4>
+              <div class="tech-stack-grid">
+                <!-- Frontend -->
+                <div class="tech-icon" title="HTML5">
+                  <i class="devicon-html5-plain colored"></i>
+                  <span class="tooltip">HTML5</span>
+                </div>
+                <div class="tech-icon" title="CSS3">
+                  <i class="devicon-css3-plain colored"></i>
+                  <span class="tooltip">CSS3</span>
+                </div>
+                <div class="tech-icon" title="JavaScript">
+                  <i class="devicon-javascript-plain colored"></i>
+                  <span class="tooltip">JavaScript</span>
+                </div>
+                <div class="tech-icon" title="TypeScript">
+                  <i class="devicon-typescript-plain colored"></i>
+                  <span class="tooltip">TypeScript</span>
+                </div>
+                <div class="tech-icon" title="React">
+                  <i class="devicon-react-original colored"></i>
+                  <span class="tooltip">React</span>
+                </div>
+                <div class="tech-icon" title="Vue.js">
+                  <i class="devicon-vuejs-plain colored"></i>
+                  <span class="tooltip">Vue.js</span>
+                </div>
+                <!-- Backend -->
+                <div class="tech-icon" title="Node.js">
+                  <i class="devicon-nodejs-plain colored"></i>
+                  <span class="tooltip">Node.js</span>
+                </div>
+                <div class="tech-icon" title="Python">
+                  <i class="devicon-python-plain colored"></i>
+                  <span class="tooltip">Python</span>
+                </div>
+                <!-- Database -->
+                <div class="tech-icon" title="MongoDB">
+                  <i class="devicon-mongodb-plain colored"></i>
+                  <span class="tooltip">MongoDB</span>
+                </div>
+                <div class="tech-icon" title="PostgreSQL">
+                  <i class="devicon-postgresql-plain colored"></i>
+                  <span class="tooltip">PostgreSQL</span>
+                </div>
+                <!-- Tools -->
+                <div class="tech-icon" title="Git">
+                  <i class="devicon-git-plain colored"></i>
+                  <span class="tooltip">Git</span>
+                </div>
+                <div class="tech-icon" title="Docker">
+                  <i class="devicon-docker-plain colored"></i>
+                  <span class="tooltip">Docker</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- CTA -->
+            <div class="about-cta animate-on-scroll fade-in-up stagger-5">
+              <a href="#contact" class="btn btn-neon">
+                <i class="bi bi-chat-dots-fill me-2"></i>Let's Talk
+              </a>
+              <a href="#" class="btn btn-neon-outline ms-3" download>
+                <i class="bi bi-download me-2"></i>Download CV
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== Skills Section ========== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Skills</h2>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Frontend Skills -->
+        <div class="col-lg-4 col-md-6">
+          <div class="skill-card animate-on-scroll fade-in-up" data-tilt data-tilt-max="10">
+            <div class="skill-card-header">
+              <div class="skill-card-icon">
+                <i class="bi bi-palette-fill"></i>
+              </div>
+              <h3 class="skill-card-title">Frontend</h3>
+            </div>
+            <div class="skill-card-body">
+              <!-- HTML -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">HTML5</span>
+                  <span class="skill-percent">95%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="95"></div>
+                </div>
+              </div>
+              <!-- CSS -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">CSS3 / SASS</span>
+                  <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="90"></div>
+                </div>
+              </div>
+              <!-- JavaScript -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-percent">88%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="88"></div>
+                </div>
+              </div>
+              <!-- React -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">React</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="85"></div>
+                </div>
+              </div>
+              <!-- Vue -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Vue.js</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="80"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Backend Skills -->
+        <div class="col-lg-4 col-md-6">
+          <div class="skill-card animate-on-scroll fade-in-up stagger-1" data-tilt data-tilt-max="10">
+            <div class="skill-card-header">
+              <div class="skill-card-icon">
+                <i class="bi bi-server"></i>
+              </div>
+              <h3 class="skill-card-title">Backend</h3>
+            </div>
+            <div class="skill-card-body">
+              <!-- Node.js -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Node.js</span>
+                  <span class="skill-percent">88%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="88"></div>
+                </div>
+              </div>
+              <!-- Python -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Python</span>
+                  <span class="skill-percent">82%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="82"></div>
+                </div>
+              </div>
+              <!-- Express -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Express.js</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="85"></div>
+                </div>
+              </div>
+              <!-- MongoDB -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">MongoDB</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="80"></div>
+                </div>
+              </div>
+              <!-- PostgreSQL -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">PostgreSQL</span>
+                  <span class="skill-percent">78%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="78"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tools & Others -->
+        <div class="col-lg-4 col-md-6">
+          <div class="skill-card animate-on-scroll fade-in-up stagger-2" data-tilt data-tilt-max="10">
+            <div class="skill-card-header">
+              <div class="skill-card-icon">
+                <i class="bi bi-tools"></i>
+              </div>
+              <h3 class="skill-card-title">Tools & DevOps</h3>
+            </div>
+            <div class="skill-card-body">
+              <!-- Git -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Git / GitHub</span>
+                  <span class="skill-percent">92%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="92"></div>
+                </div>
+              </div>
+              <!-- Docker -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Docker</span>
+                  <span class="skill-percent">75%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="75"></div>
+                </div>
+              </div>
+              <!-- AWS -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">AWS</span>
+                  <span class="skill-percent">70%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="70"></div>
+                </div>
+              </div>
+              <!-- Linux -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Linux</span>
+                  <span class="skill-percent">78%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="78"></div>
+                </div>
+              </div>
+              <!-- CI/CD -->
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">CI/CD</span>
+                  <span class="skill-percent">72%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="skill-progress-bar" data-progress="72"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== Projects Section ========== -->
+  <section id="projects" class="bg-dark-secondary">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Projects</h2>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Project 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card animate-on-scroll fade-in-up" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-glare-max="0.2">
+            <div class="project-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" alt="E-Commerce Platform">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a href="https://github.com/username/project1" target="_blank" rel="noopener" class="project-link" title="View Code">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://demo.com/project1" target="_blank" rel="noopener" class="project-link" title="Live Demo">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">E-Commerce Platform</h3>
+              <p class="project-description">
+                Nền tảng thương mại điện tử full-stack với tính năng thanh toán, quản lý sản phẩm và dashboard admin.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">MongoDB</span>
+                <span class="project-tag">Stripe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card animate-on-scroll fade-in-up stagger-1" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-glare-max="0.2">
+            <div class="project-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" alt="Task Management App">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a href="https://github.com/username/project2" target="_blank" rel="noopener" class="project-link" title="View Code">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://demo.com/project2" target="_blank" rel="noopener" class="project-link" title="Live Demo">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Task Management App</h3>
+              <p class="project-description">
+                Ứng dụng quản lý công việc với drag-and-drop, real-time collaboration và thông báo.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Vue.js</span>
+                <span class="project-tag">Firebase</span>
+                <span class="project-tag">Vuetify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card animate-on-scroll fade-in-up stagger-2" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-glare-max="0.2">
+            <div class="project-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" alt="AI Chat Bot">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a href="https://github.com/username/project3" target="_blank" rel="noopener" class="project-link" title="View Code">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://demo.com/project3" target="_blank" rel="noopener" class="project-link" title="Live Demo">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">AI Chat Bot</h3>
+              <p class="project-description">
+                Chatbot thông minh sử dụng NLP để hỗ trợ khách hàng tự động 24/7.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">TensorFlow</span>
+                <span class="project-tag">FastAPI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 4 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card animate-on-scroll fade-in-up stagger-3" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-glare-max="0.2">
+            <div class="project-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" alt="Social Media Dashboard">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a href="https://github.com/username/project4" target="_blank" rel="noopener" class="project-link" title="View Code">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://demo.com/project4" target="_blank" rel="noopener" class="project-link" title="Live Demo">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Social Media Dashboard</h3>
+              <p class="project-description">
+                Dashboard phân tích social media với biểu đồ real-time và báo cáo tự động.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">D3.js</span>
+                <span class="project-tag">PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 5 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card animate-on-scroll fade-in-up stagger-4" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-glare-max="0.2">
+            <div class="project-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" alt="Fitness Tracker">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a href="https://github.com/username/project5" target="_blank" rel="noopener" class="project-link" title="View Code">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://demo.com/project5" target="_blank" rel="noopener" class="project-link" title="Live Demo">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Fitness Tracker</h3>
+              <p class="project-description">
+                Ứng dụng theo dõi sức khỏe với tích hợp wearable devices và AI coaching.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">React Native</span>
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">GraphQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 6 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="project-card animate-on-scroll fade-in-up stagger-5" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-glare-max="0.2">
+            <div class="project-image">
+              <img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"%3E%3Crect fill="%231a1a2e" width="400" height="250"/%3E%3Ctext fill="%23a855f7" font-family="Arial" font-size="20" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3EProject%3C/text%3E%3C/svg%3E" alt="Real Estate Platform">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a href="https://github.com/username/project6" target="_blank" rel="noopener" class="project-link" title="View Code">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://demo.com/project6" target="_blank" rel="noopener" class="project-link" title="Live Demo">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Real Estate Platform</h3>
+              <p class="project-description">
+                Nền tảng bất động sản với bản đồ tương tác, virtual tour và hệ thống đặt lịch.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">Prisma</span>
+                <span class="project-tag">Mapbox</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- View More Button -->
+      <div class="text-center mt-5 animate-on-scroll fade-in-up">
+        <a href="https://github.com/username" target="_blank" rel="noopener" class="btn btn-neon-outline">
+          <i class="bi bi-github me-2"></i>View More on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== Experience Section ========== -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-title">
+        <h2>Experience</h2>
+      </div>
+      
+      <div class="timeline">
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item animate-on-scroll fade-in-left">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-date">
+                <i class="bi bi-calendar3 me-2"></i>2022 - Present
+              </span>
+              <span class="timeline-badge">Current</span>
+            </div>
+            <h3 class="timeline-title">Senior Full-Stack Developer</h3>
+            <h4 class="timeline-company">
+              <i class="bi bi-building me-2"></i>Tech Company ABC
+            </h4>
+            <p class="timeline-description">
+              Dẫn dắt team phát triển các ứng dụng web enterprise. Thiết kế kiến trúc microservices, 
+              mentoring junior developers, và tối ưu hóa performance cho hệ thống phục vụ hàng triệu users.
+            </p>
+            <div class="timeline-tags">
+              <span class="timeline-tag">React</span>
+              <span class="timeline-tag">Node.js</span>
+              <span class="timeline-tag">AWS</span>
+              <span class="timeline-tag">Docker</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item animate-on-scroll fade-in-right">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-date">
+                <i class="bi bi-calendar3 me-2"></i>2020 - 2022
+              </span>
+            </div>
+            <h3 class="timeline-title">Full-Stack Developer</h3>
+            <h4 class="timeline-company">
+              <i class="bi bi-building me-2"></i>Startup XYZ
+            </h4>
+            <p class="timeline-description">
+              Phát triển MVP cho nhiều sản phẩm startup. Làm việc trực tiếp với founders để biến ý tưởng 
+              thành sản phẩm thực tế. Xây dựng CI/CD pipeline và implement best practices.
+            </p>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Vue.js</span>
+              <span class="timeline-tag">Python</span>
+              <span class="timeline-tag">PostgreSQL</span>
+              <span class="timeline-tag">GCP</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item animate-on-scroll fade-in-left">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-date">
+                <i class="bi bi-calendar3 me-2"></i>2018 - 2020
+              </span>
+            </div>
+            <h3 class="timeline-title">Frontend Developer</h3>
+            <h4 class="timeline-company">
+              <i class="bi bi-building me-2"></i>Digital Agency DEF
+            </h4>
+            <p class="timeline-description">
+              Phát triển giao diện người dùng cho các dự án client đa dạng. Chuyên về responsive design, 
+              animations, và tối ưu hóa UX. Làm việc với designers để implement pixel-perfect designs.
+            </p>
+            <div class="timeline-tags">
+              <span class="timeline-tag">JavaScript</span>
+              <span class="timeline-tag">SASS</span>
+              <span class="timeline-tag">jQuery</span>
+              <span class="timeline-tag">WordPress</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Timeline Item 4 - Education -->
+        <div class="timeline-item animate-on-scroll fade-in-right">
+          <div class="timeline-marker timeline-marker-education"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-date">
+                <i class="bi bi-calendar3 me-2"></i>2014 - 2018
+              </span>
+              <span class="timeline-badge timeline-badge-education">Education</span>
+            </div>
+            <h3 class="timeline-title">Bachelor of Computer Science</h3>
+            <h4 class="timeline-company">
+              <i class="bi bi-mortarboard me-2"></i>University of Technology
+            </h4>
+            <p class="timeline-description">
+              Tốt nghiệp loại Giỏi với chuyên ngành Công nghệ phần mềm. Tham gia nhiều cuộc thi 
+              lập trình và các dự án nghiên cứu về AI/ML.
+            </p>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Algorithms</span>
+              <span class="timeline-tag">Data Structures</span>
+              <span class="timeline-tag">Software Engineering</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== Contact Section ========== -->
+  <section id="contact" class="bg-dark-secondary">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get In Touch</h2>
+      </div>
+      
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-5">
+              <div class="contact-info animate-on-scroll fade-in-left">
+                <h3 class="contact-info-title">Let's talk about everything!</h3>
+                <p class="contact-info-text">
+                  Bạn có dự án muốn thảo luận? Hoặc chỉ muốn nói chuyện? 
+                  Đừng ngần ngại liên hệ với tôi. Tôi luôn sẵn sàng lắng nghe!
+                </p>
+                
+                <div class="contact-details">
+                  <div class="contact-item">
+                    <div class="contact-item-icon">
+                      <i class="bi bi-envelope-fill"></i>
+                    </div>
+                    <div class="contact-item-content">
+                      <span class="contact-item-label">Email</span>
+                      <a href="mailto:your@email.com" class="contact-item-value">your@email.com</a>
+                    </div>
+                  </div>
+                  
+                  <div class="contact-item">
+                    <div class="contact-item-icon">
+                      <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div class="contact-item-content">
+                      <span class="contact-item-label">Location</span>
+                      <span class="contact-item-value">Ho Chi Minh City, Vietnam</span>
+                    </div>
+                  </div>
+                  
+                  <div class="contact-item">
+                    <div class="contact-item-icon">
+                      <i class="bi bi-clock-fill"></i>
+                    </div>
+                    <div class="contact-item-content">
+                      <span class="contact-item-label">Working Hours</span>
+                      <span class="contact-item-value">Mon - Fri: 9:00 - 18:00</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="contact-social">
+                  <h4 class="contact-social-title">Follow Me</h4>
+                  <div class="contact-social-links">
+                    <a href="https://github.com/username" target="_blank" rel="noopener" class="social-icon" title="GitHub">
+                      <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/username" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">
+                      <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://twitter.com/username" target="_blank" rel="noopener" class="social-icon" title="Twitter">
+                      <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="https://facebook.com/username" target="_blank" rel="noopener" class="social-icon" title="Facebook">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+              <div class="contact-form-wrapper animate-on-scroll fade-in-right">
+                <form id="contactForm" class="contact-form" novalidate>
+                  <div class="row g-3">
+                    <!-- Name -->
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="name" class="form-label">Your Name *</label>
+                        <input type="text" 
+                               class="form-control form-control-dark" 
+                               id="name" 
+                               name="name" 
+                               placeholder="John Doe"
+                               required>
+                        <div class="invalid-feedback">Please enter your name.</div>
+                      </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="email" class="form-label">Your Email *</label>
+                        <input type="email" 
+                               class="form-control form-control-dark" 
+                               id="email" 
+                               name="email" 
+                               placeholder="john@example.com"
+                               required>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                      </div>
+                    </div>
+                    
+                    <!-- Subject -->
+                    <div class="col-12">
+                      <div class="form-group">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" 
+                               class="form-control form-control-dark" 
+                               id="subject" 
+                               name="subject" 
+                               placeholder="Project Discussion">
+                      </div>
+                    </div>
+                    
+                    <!-- Message -->
+                    <div class="col-12">
+                      <div class="form-group">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea class="form-control form-control-dark" 
+                                  id="message" 
+                                  name="message" 
+                                  rows="5" 
+                                  placeholder="Tell me about your project..."
+                                  required></textarea>
+                        <div class="invalid-feedback">Please enter your message.</div>
+                      </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-neon btn-submit w-100">
+                        <span class="btn-text">
+                          <i class="bi bi-send-fill me-2"></i>Send Message
+                        </span>
+                        <span class="btn-loading d-none">
+                          <span class="spinner-border spinner-border-sm me-2"></span>Sending...
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+                
+                <!-- Success Message -->
+                <div id="formSuccess" class="form-success d-none">
+                  <div class="form-success-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                  </div>
+                  <h4>Message Sent!</h4>
+                  <p>Thank you for reaching out. I'll get back to you soon!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ========== Footer ========== -->
+  <footer class="py-4 text-center" style="background: var(--bg-primary); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <p class="mb-0 text-muted">
+        &copy; <span id="currentYear"></span> Your Name. Built with 
+        <i class="bi bi-heart-fill text-neon"></i> and 
+        <i class="bi bi-cup-hot-fill text-neon"></i>
+      </p>
+    </div>
+  </footer>
+  
+  </div><!-- End of #main-content wrapper -->
+  
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Intro Animation Scripts -->
+  <script src="js/intro/intro-config.js"></script>
+  <script src="js/intro/device-detection.js"></script>
+  <script src="js/intro/intro-particles.js"></script>
+  <script src="js/intro/text-3d.js"></script>
+  <script src="js/intro/shapes-3d.js"></script>
+  <script src="js/intro/progress-loader.js"></script>
+  <script src="js/intro/audio-manager.js"></script>
+  <script src="js/intro/intro-manager.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/tilt-effect.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/contact-form.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/background-music.js"></script>
+  <script src="js/typewriter-3d.js"></script>
+  <script src="js/branding-loader.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/portfolio-data.js"></script>
+  
+  <!-- Debug: Force render projects -->
+  <script>
+    window.addEventListener('load', function() {
+      console.log('Window loaded - checking projects');
+      var container = document.querySelector('#projects .row.g-4');
+      console.log('Container:', container);
+      if (container && container.children.length === 0) {
+        console.log('Container empty, forcing reload');
+        if (typeof loadProjectsData === 'function') loadProjectsData();
+        if (typeof loadExperienceData === 'function') loadExperienceData();
+      }
+    });
+  </script>
+  
+  <!-- Set current year in footer -->
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

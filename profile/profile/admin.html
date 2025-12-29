@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- DevIcons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  
+  <!-- Admin Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/admin.css">
+  
+  <!-- Auth Check Script (must be in head to prevent flash) -->
+  <script>
+    // Quick auth check before page renders
+    (function() {
+      try {
+        const session = localStorage.getItem('portfolio_admin_session');
+        if (!session) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const parsed = JSON.parse(session);
+        if (Date.now() > parsed.expiresAt) {
+          localStorage.removeItem('portfolio_admin_session');
+          window.location.href = 'login.html';
+        }
+      } catch (e) {
+        window.location.href = 'login.html';
+      }
+    })();
+  </script>
+</head>
+<body>
+  
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-brand">
+        <i class="bi bi-code-slash"></i>
+        <span>Quản trị</span>
+      </a>
+      <button class="sidebar-toggle d-lg-none" id="sidebarClose">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#dashboard" class="nav-link active" data-section="dashboard">
+            <i class="bi bi-speedometer2"></i>
+            <span>Tổng quan</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#personal" class="nav-link" data-section="personal">
+            <i class="bi bi-person-fill"></i>
+            <span>Thông tin cá nhân</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#skills" class="nav-link" data-section="skills">
+            <i class="bi bi-bar-chart-fill"></i>
+            <span>Kỹ năng</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#projects" class="nav-link" data-section="projects">
+            <i class="bi bi-folder-fill"></i>
+            <span>Dự án</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#experience" class="nav-link" data-section="experience">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>Kinh nghiệm</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#messages" class="nav-link" data-section="messages">
+            <i class="bi bi-envelope-fill"></i>
+            <span>Tin nhắn</span>
+            <span class="badge" id="messageBadge">3</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#music" class="nav-link" data-section="music">
+            <i class="bi bi-music-note-beamed"></i>
+            <span>Nhạc nền</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#settings" class="nav-link" data-section="settings">
+            <i class="bi bi-gear-fill"></i>
+            <span>Cài đặt tài khoản</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="btn btn-outline-light btn-sm w-100 mb-2">
+        <i class="bi bi-eye me-2"></i>Xem Portfolio
+      </a>
+      <button class="btn btn-outline-secondary btn-sm w-100 mb-2" id="resetDataBtn">
+        <i class="bi bi-arrow-counterclockwise me-2"></i>Khôi phục mặc định
+      </button>
+      <button class="btn btn-outline-danger btn-sm w-100" id="logoutBtn">
+        <i class="bi bi-box-arrow-left me-2"></i>Đăng xuất
+      </button>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle d-lg-none" id="sidebarOpen">
+        <i class="bi bi-list"></i>
+      </button>
+      
+      <div class="topbar-search">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Tìm kiếm...">
+      </div>
+      
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="saveAllBtn" title="Xuất dữ liệu">
+          <i class="bi bi-cloud-upload"></i>
+        </button>
+        <button class="topbar-btn" title="Xem trước">
+          <a href="index.html" target="_blank" style="color: inherit;">
+            <i class="bi bi-eye"></i>
+          </a>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Content Sections -->
+    <div class="content-wrapper">
+      
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <div class="section-header">
+          <h1>Tổng quan</h1>
+          <p>Thống kê tổng quan về portfolio của bạn</p>
+        </div>
+        
+        <div class="row g-4 mb-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-purple">
+                <i class="bi bi-folder-fill"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="projectCount">6</h3>
+                <p>Dự án</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-blue">
+                <i class="bi bi-bar-chart-fill"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="skillCount">15</h3>
+                <p>Kỹ năng</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-cyan">
+                <i class="bi bi-briefcase-fill"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="expCount">4</h3>
+                <p>Kinh nghiệm</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-pink">
+                <i class="bi bi-envelope-fill"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="msgCount">3</h3>
+                <p>Tin nhắn</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Messages -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="bi bi-envelope me-2"></i>Tin nhắn gần đây</h2>
+            <a href="#messages" class="btn btn-sm btn-outline-primary" data-section="messages">Xem tất cả</a>
+          </div>
+          <div class="card-body">
+            <div class="message-list" id="recentMessages">
+              <!-- Messages will be loaded here -->
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Personal Info Section -->
+      <section id="personal" class="content-section">
+        <div class="section-header">
+          <h1>Thông tin cá nhân</h1>
+          <p>Cập nhật thông tin cá nhân hiển thị trên portfolio</p>
+        </div>
+        
+        <form id="personalForm" class="admin-form">
+          <div class="card mb-4">
+            <div class="card-header">
+              <h2><i class="bi bi-person me-2"></i>Thông tin cơ bản</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <!-- Avatar Upload -->
+                <div class="col-12 mb-3">
+                  <label class="form-label">Ảnh đại diện</label>
+                  <div class="avatar-upload-container">
+                    <div class="avatar-preview">
+                      <img src="https://via.placeholder.com/150x150/1a1a2e/a855f7?text=Avatar" id="avatarPreview" alt="Avatar">
+                    </div>
+                    <div class="avatar-upload-actions">
+                      <label class="btn btn-outline-primary">
+                        <i class="bi bi-upload me-2"></i>Tải ảnh lên
+                        <input type="file" accept="image/*" id="avatarUpload" hidden>
+                      </label>
+                      <span class="text-muted ms-3">Hoặc nhập URL bên dưới</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Họ và tên *</label>
+                  <input type="text" class="form-control" id="personalName" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Chức danh *</label>
+                  <input type="text" class="form-control" id="personalTitle" placeholder="Full-Stack Developer" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email *</label>
+                  <input type="email" class="form-control" id="personalEmail" placeholder="email@example.com" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Số điện thoại</label>
+                  <input type="tel" class="form-control" id="personalPhone" placeholder="0123 456 789">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Địa điểm</label>
+                  <input type="text" class="form-control" id="personalLocation" placeholder="TP. Hồ Chí Minh, Việt Nam">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">URL ảnh đại diện</label>
+                  <input type="url" class="form-control" id="personalAvatar" placeholder="https://example.com/avatar.jpg">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Giới thiệu ngắn (Hero section)</label>
+                  <textarea class="form-control" id="personalBio" rows="2" placeholder="Viết 1-2 câu giới thiệu ngắn..."></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Giới thiệu chi tiết - Đoạn 1 (About section)</label>
+                  <textarea class="form-control" id="personalAbout1" rows="3" placeholder="Đoạn văn đầu tiên trong phần About..."></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Giới thiệu chi tiết - Đoạn 2 (About section)</label>
+                  <textarea class="form-control" id="personalAbout2" rows="3" placeholder="Đoạn văn thứ hai trong phần About..."></textarea>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="personalAvailable">
+                    <label class="form-check-label" for="personalAvailable">Sẵn sàng nhận việc</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card mb-4">
+            <div class="card-header">
+              <h2><i class="bi bi-share me-2"></i>Liên kết mạng xã hội</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-github me-2"></i>GitHub</label>
+                  <input type="url" class="form-control" id="socialGithub" placeholder="https://github.com/username">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-linkedin me-2"></i>LinkedIn</label>
+                  <input type="url" class="form-control" id="socialLinkedin" placeholder="https://linkedin.com/in/username">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-twitter-x me-2"></i>Twitter</label>
+                  <input type="url" class="form-control" id="socialTwitter" placeholder="https://twitter.com/username">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label"><i class="bi bi-facebook me-2"></i>Facebook</label>
+                  <input type="url" class="form-control" id="socialFacebook" placeholder="https://facebook.com/username">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-check-lg me-2"></i>Lưu thay đổi
+            </button>
+            <button type="reset" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-counterclockwise me-2"></i>Đặt lại
+            </button>
+          </div>
+        </form>
+      </section>
+      
+      <!-- Skills Section -->
+      <section id="skills" class="content-section">
+        <div class="section-header">
+          <h1>Quản lý kỹ năng</h1>
+          <p>Thêm, sửa, xóa các kỹ năng của bạn</p>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h2><i class="bi bi-plus-circle me-2"></i>Thêm kỹ năng mới</h2>
+          </div>
+          <div class="card-body">
+            <form id="addSkillForm" class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Tên kỹ năng *</label>
+                <input type="text" class="form-control" id="skillName" placeholder="VD: React, Python..." required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Danh mục *</label>
+                <select class="form-select" id="skillCategory" required>
+                  <option value="frontend">Frontend</option>
+                  <option value="backend">Backend</option>
+                  <option value="tools">Công cụ & DevOps</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Mức độ (0-100) *</label>
+                <input type="number" class="form-control" id="skillLevel" min="0" max="100" placeholder="85" required>
+              </div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="bi bi-plus-lg"></i> Thêm
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Skills List by Category -->
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-palette me-2"></i>Frontend</h2>
+              </div>
+              <div class="card-body">
+                <div class="skill-list" id="frontendSkills">
+                  <!-- Skills loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-server me-2"></i>Backend</h2>
+              </div>
+              <div class="card-body">
+                <div class="skill-list" id="backendSkills">
+                  <!-- Skills loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-tools me-2"></i>Công cụ</h2>
+              </div>
+              <div class="card-body">
+                <div class="skill-list" id="toolsSkills">
+                  <!-- Skills loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Projects Section -->
+      <section id="projects" class="content-section">
+        <div class="section-header">
+          <h1>Quản lý dự án</h1>
+          <p>Thêm, sửa, xóa các dự án của bạn</p>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h2><i class="bi bi-plus-circle me-2"></i>Thêm dự án mới</h2>
+          </div>
+          <div class="card-body">
+            <form id="addProjectForm" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Tên dự án *</label>
+                <input type="text" class="form-control" id="projectTitle" placeholder="VD: E-Commerce Website" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">URL hình ảnh</label>
+                <input type="url" class="form-control" id="projectImage" placeholder="https://example.com/project.jpg">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Mô tả dự án *</label>
+                <textarea class="form-control" id="projectDesc" rows="2" placeholder="Mô tả ngắn gọn về dự án..." required></textarea>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Công nghệ sử dụng</label>
+                <input type="text" class="form-control" id="projectTech" placeholder="React, Node.js, MongoDB">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Link GitHub</label>
+                <input type="url" class="form-control" id="projectGithub" placeholder="https://github.com/...">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Link Demo</label>
+                <input type="url" class="form-control" id="projectDemo" placeholder="https://demo.com/...">
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-plus-lg me-2"></i>Thêm dự án
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="bi bi-folder me-2"></i>Danh sách dự án</h2>
+          </div>
+          <div class="card-body">
+            <div class="project-grid" id="projectList">
+              <!-- Projects loaded here -->
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Experience Section -->
+      <section id="experience" class="content-section">
+        <div class="section-header">
+          <h1>Quản lý kinh nghiệm</h1>
+          <p>Thêm, sửa, xóa kinh nghiệm làm việc và học vấn</p>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h2><i class="bi bi-plus-circle me-2"></i>Thêm kinh nghiệm mới</h2>
+          </div>
+          <div class="card-body">
+            <form id="addExpForm" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Công ty / Trường học *</label>
+                <input type="text" class="form-control" id="expCompany" placeholder="VD: Công ty ABC" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Vị trí / Bằng cấp *</label>
+                <input type="text" class="form-control" id="expPosition" placeholder="VD: Senior Developer" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Thời gian *</label>
+                <input type="text" class="form-control" id="expPeriod" placeholder="2022 - Hiện tại" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Công nghệ sử dụng</label>
+                <input type="text" class="form-control" id="expTech" placeholder="React, Node.js">
+              </div>
+              <div class="col-md-4">
+                <div class="form-check mt-4">
+                  <input class="form-check-input" type="checkbox" id="expCurrent">
+                  <label class="form-check-label" for="expCurrent">Đang làm việc</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="expEducation">
+                  <label class="form-check-label" for="expEducation">Học vấn</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Mô tả công việc *</label>
+                <textarea class="form-control" id="expDesc" rows="3" placeholder="Mô tả chi tiết công việc, thành tựu..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-plus-lg me-2"></i>Thêm kinh nghiệm
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="bi bi-briefcase me-2"></i>Danh sách kinh nghiệm</h2>
+          </div>
+          <div class="card-body">
+            <div class="experience-list" id="experienceList">
+              <!-- Experience loaded here -->
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Messages Section -->
+      <section id="messages" class="content-section">
+        <div class="section-header">
+          <h1>Quản lý tin nhắn</h1>
+          <p>Xem và quản lý tin nhắn từ khách truy cập</p>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="bi bi-envelope me-2"></i>Tất cả tin nhắn</h2>
+            <div class="header-actions">
+              <button class="btn btn-sm btn-outline-danger" id="deleteAllMessages">
+                <i class="bi bi-trash me-1"></i>Xóa tất cả
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="message-list full" id="allMessages">
+              <!-- Messages loaded here -->
+            </div>
+            <div class="empty-state" id="noMessages" style="display: none;">
+              <i class="bi bi-envelope-open"></i>
+              <p>Chưa có tin nhắn nào</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Music Section -->
+      <section id="music" class="content-section">
+        <div class="section-header">
+          <h1>Quản lý nhạc nền</h1>
+          <p>Cài đặt nhạc nền cho website portfolio</p>
+        </div>
+        
+        <div class="row g-4">
+          <!-- Music Settings -->
+          <div class="col-lg-8">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-music-note-beamed me-2"></i>Cài đặt nhạc</h2>
+              </div>
+              <div class="card-body">
+                <form id="musicForm" class="row g-3">
+                  <div class="col-12">
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" id="musicEnabled" checked>
+                      <label class="form-check-label" for="musicEnabled">Bật nhạc nền</label>
+                    </div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <label class="form-label">Chọn nhạc mẫu (miễn phí)</label>
+                    <select class="form-select mb-2" id="sampleMusic">
+                      <option value="">-- Chọn nhạc mẫu --</option>
+                      <option value="assets/audio/background-music.mp3">🎵 Nhạc local (assets/audio/background-music.mp3)</option>
+                      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">🎵 Electronic Ambient 1</option>
+                      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">🎵 Electronic Ambient 2</option>
+                      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">🎵 Chill Electronic</option>
+                      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">🎵 Lo-Fi Beat</option>
+                      <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3">🎵 Soft Ambient</option>
+                    </select>
+                    <small class="text-muted">💡 Để dùng nhạc riêng: đặt file MP3 vào thư mục <code>assets/audio/</code> rồi chọn "Nhạc local"</small>
+                  </div>
+                  
+                  <div class="col-12">
+                    <label class="form-label"><i class="bi bi-soundwave me-2"></i>Link SoundCloud</label>
+                    <div class="input-group mb-2">
+                      <input type="text" class="form-control" id="soundcloudUrl" placeholder="https://soundcloud.com/artist/track-name">
+                      <button type="button" class="btn btn-outline-info" id="loadSoundcloudBtn">
+                        <i class="bi bi-cloud-download me-1"></i>Tải
+                      </button>
+                    </div>
+                    <small class="text-muted">Paste link SoundCloud và nhấn "Tải" để nhúng nhạc</small>
+                  </div>
+                  
+                  <div class="col-12">
+                    <label class="form-label">Hoặc nhập URL nhạc (MP3)</label>
+                    <div class="input-group">
+                      <input type="url" class="form-control" id="musicUrl" placeholder="https://example.com/music.mp3">
+                      <label class="btn btn-outline-primary">
+                        <i class="bi bi-upload me-1"></i>Tải lên
+                        <input type="file" accept="audio/*" id="musicUpload" hidden>
+                      </label>
+                    </div>
+                    <small class="text-muted">Nhập URL trực tiếp đến file MP3 hoặc tải file lên (< 5MB)</small>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <label class="form-label">Âm lượng: <span id="volumeValue">30</span>%</label>
+                    <input type="range" class="form-range" id="musicVolume" min="0" max="100" value="30">
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="form-check mt-4">
+                      <input class="form-check-input" type="checkbox" id="musicAutoplay">
+                      <label class="form-check-label" for="musicAutoplay">Tự động phát (sau khi user tương tác)</label>
+                    </div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="bi bi-check-lg me-2"></i>Lưu cài đặt
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary ms-2" id="testMusicBtn">
+                      <i class="bi bi-play-fill me-1"></i>Nghe thử
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Music Preview -->
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-speaker me-2"></i>Xem trước</h2>
+              </div>
+              <div class="card-body text-center">
+                <div class="music-preview-icon mb-3" id="musicPreviewIcon">
+                  <i class="bi bi-music-note-beamed" style="font-size: 4rem; color: var(--neon-purple);"></i>
+                </div>
+                <!-- SoundCloud Widget Preview -->
+                <div id="soundcloudPreviewContainer" style="display: none;">
+                  <iframe id="soundcloudWidget" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"></iframe>
+                </div>
+                <!-- Regular Audio Preview -->
+                <audio id="musicPreview" controls style="width: 100%;"></audio>
+                <p class="text-muted mt-3 small">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Nhạc sẽ tự động lặp lại khi phát xong
+                </p>
+              </div>
+            </div>
+            
+            <div class="card mt-4">
+              <div class="card-header">
+                <h2><i class="bi bi-lightbulb me-2"></i>Gợi ý</h2>
+              </div>
+              <div class="card-body">
+                <p class="small text-muted mb-2">Nguồn nhạc miễn phí bản quyền:</p>
+                <ul class="small">
+                  <li><a href="https://pixabay.com/music/" target="_blank">Pixabay Music</a></li>
+                  <li><a href="https://www.bensound.com/" target="_blank">Bensound</a></li>
+                  <li><a href="https://freemusicarchive.org/" target="_blank">Free Music Archive</a></li>
+                </ul>
+                <p class="small text-muted">Nên chọn nhạc ambient, lo-fi hoặc electronic nhẹ nhàng.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Account Settings Section -->
+      <section id="settings" class="content-section">
+        <div class="section-header">
+          <h1>Cài đặt</h1>
+          <p>Quản lý logo, favicon và tài khoản</p>
+        </div>
+        
+        <div class="row g-4">
+          <!-- Site Branding -->
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-palette me-2"></i>Logo & Favicon</h2>
+              </div>
+              <div class="card-body">
+                <form id="brandingForm" class="row g-4">
+                  <!-- Logo Settings -->
+                  <div class="col-md-6">
+                    <h5 class="mb-3"><i class="bi bi-image me-2"></i>Logo Website</h5>
+                    <div class="logo-preview-container mb-3">
+                      <div class="logo-preview" id="logoPreviewBox">
+                        <span id="logoPreviewText">&lt;Dev /&gt;</span>
+                        <img id="logoPreviewImg" src="" alt="Logo" style="display: none; max-height: 50px;">
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Kiểu Logo</label>
+                      <select class="form-select" id="logoType">
+                        <option value="text">Chữ (Text)</option>
+                        <option value="image">Hình ảnh</option>
+                      </select>
+                    </div>
+                    <div id="logoTextSettings">
+                      <label class="form-label">Nội dung Logo</label>
+                      <input type="text" class="form-control" id="logoText" placeholder="&lt;Dev /&gt;" value="&lt;Dev /&gt;">
+                      <small class="text-muted">Hiển thị trên navbar</small>
+                    </div>
+                    <div id="logoImageSettings" style="display: none;">
+                      <label class="form-label">URL Logo hoặc Upload</label>
+                      <div class="input-group mb-2">
+                        <input type="url" class="form-control" id="logoUrl" placeholder="https://example.com/logo.png">
+                        <label class="btn btn-outline-primary">
+                          <i class="bi bi-upload"></i>
+                          <input type="file" accept="image/*" id="logoUpload" hidden>
+                        </label>
+                      </div>
+                      <small class="text-muted">Khuyến nghị: PNG trong suốt, chiều cao 40-50px</small>
+                    </div>
+                  </div>
+                  
+                  <!-- Favicon Settings -->
+                  <div class="col-md-6">
+                    <h5 class="mb-3"><i class="bi bi-app me-2"></i>Favicon (Icon tab trình duyệt)</h5>
+                    <div class="favicon-preview-container mb-3">
+                      <div class="favicon-preview" id="faviconPreviewBox">
+                        <img id="faviconPreviewImg" src="assets/images/favicon.ico" alt="Favicon">
+                      </div>
+                      <span class="text-muted ms-3">Xem trước favicon</span>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">URL Favicon hoặc Upload</label>
+                      <div class="input-group mb-2">
+                        <input type="url" class="form-control" id="faviconUrl" placeholder="https://example.com/favicon.ico">
+                        <label class="btn btn-outline-primary">
+                          <i class="bi bi-upload"></i>
+                          <input type="file" accept="image/*,.ico" id="faviconUpload" hidden>
+                        </label>
+                      </div>
+                      <small class="text-muted">Khuyến nghị: ICO hoặc PNG 32x32px</small>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Tiêu đề trang (Title)</label>
+                      <input type="text" class="form-control" id="siteTitle" placeholder="Your Name | Full-Stack Developer">
+                      <small class="text-muted">Hiển thị trên tab trình duyệt</small>
+                    </div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="bi bi-check-lg me-2"></i>Lưu cài đặt Logo
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary ms-2" id="resetBrandingBtn">
+                      <i class="bi bi-arrow-counterclockwise me-2"></i>Khôi phục mặc định
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Change Password -->
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-key me-2"></i>Đổi mật khẩu</h2>
+              </div>
+              <div class="card-body">
+                <form id="changePasswordForm" class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Mật khẩu hiện tại *</label>
+                    <input type="password" class="form-control" id="currentPassword" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Mật khẩu mới *</label>
+                    <input type="password" class="form-control" id="newPassword" required minlength="6">
+                    <small class="text-muted">Tối thiểu 6 ký tự</small>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Xác nhận mật khẩu mới *</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="bi bi-check-lg me-2"></i>Đổi mật khẩu
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Change Username -->
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-person-gear me-2"></i>Đổi tên đăng nhập</h2>
+              </div>
+              <div class="card-body">
+                <form id="changeUsernameForm" class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Tên đăng nhập hiện tại</label>
+                    <input type="text" class="form-control" id="currentUsername" readonly>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Tên đăng nhập mới *</label>
+                    <input type="text" class="form-control" id="newUsername" required minlength="3">
+                    <small class="text-muted">Tối thiểu 3 ký tự</small>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Mật khẩu xác nhận *</label>
+                    <input type="password" class="form-control" id="usernamePassword" required>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="bi bi-check-lg me-2"></i>Đổi tên đăng nhập
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Session Info -->
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h2><i class="bi bi-shield-check me-2"></i>Thông tin phiên đăng nhập</h2>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-4">
+                    <p class="mb-1 text-muted">Đăng nhập lúc:</p>
+                    <p class="fw-semibold" id="sessionLoginTime">--</p>
+                  </div>
+                  <div class="col-md-4">
+                    <p class="mb-1 text-muted">Hết hạn lúc:</p>
+                    <p class="fw-semibold" id="sessionExpireTime">--</p>
+                  </div>
+                  <div class="col-md-4">
+                    <p class="mb-1 text-muted">Trạng thái:</p>
+                    <p class="fw-semibold text-success"><i class="bi bi-check-circle me-1"></i>Đang hoạt động</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </div>
+  </main>
+  
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast" role="alert"></div>
+      <div class="toast-header">
+        <i class="bi bi-check-circle-fill text-success me-2"></i>
+        <strong class="me-auto">Thành công</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body" id="toastMessage">
+        Đã lưu thay đổi!
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Auth JS -->
+  <script src="js/auth.js"></script>
+  
+  <!-- Admin JS -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

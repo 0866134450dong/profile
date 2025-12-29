@@ -1,0 +1,85 @@
+/* ============================================
+   CSS Variables - Design Tokens
+   IT Portfolio Website
+   ============================================ */
+
+:root {
+  /* ========== Color Palette - Dark Mode ========== */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a2e;
+  --bg-card: #16162a;
+  
+  /* ========== Neon Colors ========== */
+  --neon-purple: #a855f7;
+  --neon-purple-light: #c084fc;
+  --neon-blue: #3b82f6;
+  --neon-cyan: #06b6d4;
+  --neon-pink: #ec4899;
+  --neon-green: #10b981;
+  
+  /* ========== Text Colors ========== */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-accent: var(--neon-purple-light);
+  
+  /* ========== Gradients ========== */
+  --gradient-neon: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+  --gradient-neon-reverse: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  --gradient-card: linear-gradient(145deg, #1e1e2e, #16161f);
+  --gradient-hero: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 70%);
+  
+  /* ========== Shadows ========== */
+  --shadow-neon: 0 0 20px rgba(168, 85, 247, 0.4);
+  --shadow-neon-strong: 0 0 30px rgba(168, 85, 247, 0.6);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.4);
+  
+  /* ========== Borders ========== */
+  --border-color: rgba(168, 85, 247, 0.2);
+  --border-color-hover: rgba(168, 85, 247, 0.5);
+  
+  /* ========== Animation Timing ========== */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ========== Spacing ========== */
+  --section-padding-y: 100px;
+  --section-padding-x: 20px;
+  --card-padding: 24px;
+  --card-padding-lg: 32px;
+  
+  /* ========== Border Radius ========== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 50%;
+  
+  /* ========== Font Sizes ========== */
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-base: 1rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+  --font-3xl: 2rem;
+  --font-4xl: 2.5rem;
+  --font-5xl: 3rem;
+  --font-6xl: 4rem;
+  
+  /* ========== Z-Index Layers ========== */
+  --z-background: -1;
+  --z-default: 1;
+  --z-card: 10;
+  --z-navbar: 100;
+  --z-modal: 1000;
+  --z-intro: 9999;
+  
+  /* ========== Intro Animation ========== */
+  --intro-bg: #050508;
+  --intro-perspective: 1000px;
+}
